@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-bg: #f3eee6;
+  --color-bg-elevated: #faf7f1;
+  --color-surface: #fffcf7;
+  --color-fg: #1c1915;
+  --color-muted: #6f675e;
+  --color-subtle: #8a8278;
+  --color-accent: #2c3530;
+  --color-accent-fg: #f3eee6;
+  --color-border: #e4ddd2;
+  --color-ring: #2c3530;
+  --color-danger: #8f3d32;
+  --color-background: #f3eee6;
+  --color-foreground: #1c1915;
+  --color-primary: #2c3530;
+  --color-primary-foreground: #f3eee6;
+  --color-secondary: #ebe4d8;
+  --color-secondary-foreground: #1c1915;
+  --color-card: #fffcf7;
+  --color-card-foreground: #1c1915;
+  --color-popover: #fffcf7;
+  --color-popover-foreground: #1c1915;
+  --color-muted-foreground: #6f675e;
+  --color-destructive: #8f3d32;
+  --color-input: #e4ddd2;
+  --color-swatch-ivory: #f4eee4;
+  --color-swatch-oatmeal: #d9cfc0;
+  --color-swatch-cream: #efe6d6;
+  --color-swatch-sand: #c4b091;
+  --color-swatch-olive: #5c6848;
+  --color-swatch-ink: #1f2a32;
+  --color-swatch-charcoal: #3a3d40;
+  --color-swatch-stone: #c5b9a6;
+  --color-swatch-caramel: #a07243;
+  --color-swatch-brown: #5c4030;
+  --color-swatch-white: #f7f4ee;
+  --color-swatch-natural: #ddd3c3;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bodoni Moda", ui-serif, Georgia, "Times New Roman", serif;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+}
+
+@keyframes drape-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drape-in {
+  animation: drape-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rise-in {
+  animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 80ms; }
+.stagger-3 { animation-delay: 120ms; }
+.stagger-4 { animation-delay: 160ms; }
+.stagger-5 { animation-delay: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drape-in,
+  .rise-in {
+    animation: none;
+  }
+}

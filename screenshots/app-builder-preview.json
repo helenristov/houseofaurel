@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "DRAPE",
+      "hasCanvas": false,
+      "bodyTextLen": 1235,
+      "bodyTextHash": "e4aa0b4b7364958630ead2beb01e34f15335f79a34d8ee6eab2abc57e07278cd",
+      "bodyTextPrefix": "DRAPE Atelier Studio Shop AUTUMN ATELIER The fitting room, open ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "DRAPE",
+      "hasCanvas": false,
+      "bodyTextLen": 1223,
+      "bodyTextHash": "1882b06d2178b506eae20c488b3b0ca5106fab007f73995ac2b2edebd413558e",
+      "bodyTextPrefix": "DRAPE Atelier Studio Shop AUTUMN ATELIER The fitting room, open ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
