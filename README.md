@@ -48,13 +48,64 @@ npm install
 npm run dev
 ```
 
-The salon listens on port `8080`.
+The salon listens on [http://127.0.0.1:8080](http://127.0.0.1:8080).
 
 ```bash
-npm run typecheck
-npm test
-npm run build
+npm run typecheck   # tsc --noEmit
+npm test            # node:test
+npm run build       # vite build, then db:migrate
 ```
+
+`XAI_API_KEY` is read only on the server. Without it, the stylist falls back to a local match against the rack, and try-on and web search refuse. The key never ships to the browser.
+
+---
+
+## Stack
+
+| | |
+|---|---|
+| App | [TanStack Start](https://tanstack.com/start) on React 19, Vite 8, Nitro |
+| Style | Tailwind CSS 4 |
+| State | Zustand, in the browser. The bag, the pinned slots, and the muse photo live there. |
+| Catalog | A typed module, `src/lib/catalog.ts`. No product database. |
+| Data | PGLite, used by the auth scaffold. The rack does not query it. |
+| Models | xAI. Stylist, web search, and the fitting image. |
+
+Routes:
+
+| Path | What it is |
+|---|---|
+| `/` | The door. A prompt for the rack, and a second field that searches the web. |
+| `/studio` | The fitting room. Pin pieces, dress the muse, add the look to the bag. |
+| `/shop` | The rack, filterable by house. |
+| `/shop/$id` | One piece. External houses link out. Aurel pieces do not. |
+| `/checkout` | Three endings: a house handoff, a virtual-design notice, or a preview order. |
+
+---
+
+## How a look is made
+
+Three server functions, all `createServerFn({ method: "POST" })`. The browser never calls xAI itself.
+
+**`findLook`** — `src/lib/stylist.ts`. The prompt on the door. Sends the catalog digest to `grok-4.5` at `https://api.x.ai/v1/chat/completions` and asks for product ids that already exist. Unknown ids are dropped. If the key is missing, or the call fails, `localSearch` answers from the rack.
+
+**`searchWeb`** — `src/lib/find-online.ts`. The “search anywhere” field. Calls `grok-4.7` at `https://api.x.ai/v1/responses` with the `web_search` tool, then keeps a URL only if it appeared in the tool output and looks like a single product page. At most four pieces.
+
+**`dressMuse`** — `src/lib/try-on.ts`. The person plus up to four garments go to `grok-imagine-image-2.0` at `https://api.x.ai/v1/images/edits`. House photos are read from `public/` on the server and sent as data URLs, so `node:path` stays inside the handler and out of the client bundle. The returned image is fetched and stored as a data URL before the portrait updates. External image hosts are not left as the `<img>` src.
+
+Slots are one piece per category: `dress`, `outer`, `top`, `bottom`, `shoes`, `extra`. Six pieces is the cap.
+
+---
+
+## What a product is
+
+Each piece in `PRODUCTS` carries `designer`, `wardrobeId`, `productUrl`, `price`, `image`, `category`, and sizes.
+
+`isOutside(url)` is true when `productUrl` starts with `http`. Those lines hand off. The bag names the actual houses and links to their product pages. Aurel does not charge or ship them.
+
+`isVirtual` is an Aurel piece, or any URL that is not external. The amulets use internal paths such as `/shop/amulet-lotus`. The bag then says they are not for sale, and checkout does not open a house.
+
+`src/lib/pricing.ts` treats a bag as `handedOff` only when every line is external, and `virtualOnly` only when none of them are. A mixed bag takes the preview checkout path.
 
 ---
 
