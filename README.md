@@ -13,10 +13,6 @@
   See it on a muse, or on you. Then follow the thread to the real piece.
 </p>
 
-<p align="center">
-  <img src="public/images/continuous-salon.jpg" alt="The salon — a cream polka-dot dress beside a cream convertible" width="100%">
-</p>
-
 ---
 
 ## The rooms
@@ -70,6 +66,29 @@ npm run build       # vite build, then db:migrate
 | Catalog | A typed module, `src/lib/catalog.ts`. No product database. |
 | Data | PGLite, used by the auth scaffold. The rack does not query it. |
 | Models | xAI. Stylist, web search, and the fitting image. |
+
+```mermaid
+flowchart LR
+  visitor["Visitor"] --> door["/ door"]
+  visitor --> studio["/studio"]
+  visitor --> shop["/shop"]
+
+  door --> findLook["findLook"]
+  door --> searchWeb["searchWeb"]
+  studio --> bag["Zustand bag and slots"]
+  studio --> dress["dressMuse"]
+  shop --> catalog["catalog.ts"]
+
+  findLook --> catalog
+  findLook --> chat["grok-4.5"]
+  findLook --> local["localSearch"]
+  searchWeb --> web["grok-4.7 plus web search"]
+  dress --> photos["public images"]
+  dress --> imagine["grok-imagine-image"]
+  bag --> houses["House product pages"]
+```
+
+The browser holds the bag. The server holds the key. A house page is where the money changes hands.
 
 Routes:
 
