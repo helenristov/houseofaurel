@@ -13,6 +13,28 @@
   See it on a muse, or on you. Then follow the thread to the real piece.
 </p>
 
+## Why come in
+
+| | |
+|---|---|
+| **One figure, several houses** | A skirt from one rack, shoes from another, a jewel on top. Seen together before anyone spends. |
+| **On a muse, or on you** | Isla wears the look. Or you load a photograph and the same pieces are fitted to you. |
+| **The rack, or the open web** | Search the salon, or name something that is not on it. A real product page can be pinned and tried on. |
+| **The buy stays with the seller** | The button opens the shop that owns the piece. Aurel does not take the card for Chanel, Dior, Saint Laurent, Cartier, or Van Cleef & Arpels. |
+| **House charms stay drawings** | Aurel Amulets can be worn in the studio. They are marked virtual, and they are not for sale. |
+
+## How it can earn
+
+The salon is the introduction. The sale happens elsewhere. Commission is possible only where a brand runs a programme and has accepted this site. Those tracked links are not switched on yet.
+
+| Path | What pays | What does not |
+|---|---|---|
+| **Affiliate, one brand at a time** | A programme such as Awin. BABEYOND is the first fit already on the rack: about 12% of a sale, for 30 days after the click, once Awin and BABEYOND both approve the public site. Other Awin brands are separate applications. | Chanel, Dior, Saint Laurent, Cartier, and Van Cleef & Arpels. They do not pay for a link. |
+| **A multi-brand luxury shop, later** | A retailer that stocks the houses and runs its own programme. Mytheresa pays roughly 5% to 10%, on CJ or Rakuten, not on Awin, and only when the link is their product page. | Cloaking a house address. The link has to be the retailer’s own page. |
+| **Goods the house actually makes** | Aurel pieces, once they are real objects, sold through a Shopify store this site sends shoppers to. | Listing a house’s clothes in that store. The photographs are not a license to sell them. |
+
+A studio fee, charged for the fitting itself, can sit beside the commissions. It does not depend on a brand saying yes. It is not turned on.
+
 ---
 
 ## The rooms
