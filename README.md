@@ -110,9 +110,43 @@ Three server functions, all `createServerFn({ method: "POST" })`. The browser ne
 
 **`searchWeb`** — `src/lib/find-online.ts`. The “search anywhere” field. Calls `grok-4.7` at `https://api.x.ai/v1/responses` with the `web_search` tool, then keeps a URL only if it appeared in the tool output and looks like a single product page. At most four pieces.
 
-**`dressMuse`** — `src/lib/try-on.ts`. The person plus up to four garments go to `grok-imagine-image-2.0` at `https://api.x.ai/v1/images/edits`. House photos are read from `public/` on the server and sent as data URLs, so `node:path` stays inside the handler and out of the client bundle. The returned image is fetched and stored as a data URL before the portrait updates. External image hosts are not left as the `<img>` src.
+**`dressMuse`** — `src/lib/try-on.ts`. The fitting, drawn below. The browser never calls the image model itself.
 
 Slots are one piece per category: `dress`, `outer`, `top`, `bottom`, `shoes`, `extra`. Six pieces is the cap.
+
+---
+
+## The fitting
+
+This is not a body scan and not a sewing pattern. A photograph goes in. A new photograph of that same person, in the pinned clothes, comes back.
+
+```mermaid
+flowchart TB
+  muse["Isla, or the photo you loaded"] --> person["Person, as a data URL"]
+  pins["Pinned pieces, six at most"] --> words["Words: category, name, color, fabric"]
+  pins --> pics["Garment pictures, four at most"]
+  person --> edit["grok-imagine-image-2.0"]
+  words --> edit
+  pics --> edit
+  edit --> copy["Server copies the result"]
+  copy --> cache["Cache: this muse, these piece ids"]
+  cache --> portrait["The portrait in the studio"]
+```
+
+Pinning a rack piece does not call the model. The fitting runs when you ask to see it on the muse, and on its own when one of the pieces came from a web search. The same mix is not generated twice.
+
+On the server, `dressMuse` refuses anything that is not Isla’s file or a data-URL photo, and it refuses a photo larger than about 2.8 MB. Isla is read from `public/images/muses/`. `node:path` stays inside that handler, so it never lands in the browser bundle. Garment pictures have to be between 1 KB and 1.8 MB.
+
+Two calls, one model, `https://api.x.ai/v1/images/edits`.
+
+| What arrived | What is sent |
+|---|---|
+| Garment pictures loaded | A multi-image edit. The first image is the person. The rest are the pieces. |
+| No garment pictures | A single-image edit. The clothes are described in text only. |
+
+The prompt keeps the face, hair, skin, body, pose, framing, and background, and it forbids extra people, text, logos, and monograms. The model often answers with a temporary URL. The server downloads it and returns a data URL, so the portrait does not depend on that host staying up.
+
+It can still miss. A face can drift, a print can change, a sleeve can land wrong. Nothing in the path knows a measurement.
 
 ---
 
